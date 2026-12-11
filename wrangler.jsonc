@@ -9,5 +9,7 @@
   "assets": { "directory": "./dist", "binding": "ASSETS" },
   // Do not delete variables that were added in the Cloudflare dashboard.
   "keep_vars": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Required for the preview builds of branches other than main.
+  "previews": {}
 }
