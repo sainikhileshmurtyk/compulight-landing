@@ -32,25 +32,19 @@ of emailing it.
 
 ## Put it online
 
-**In short:** Cloudflare Pages publishes whatever is on the `main` branch. The contact form also needs a free Brevo
-account for sending email.
+**In short:** Cloudflare runs the site as a Worker called `compulight` and publishes whatever is on the `main` branch.
+The contact form also needs a free Brevo account for sending email.
 
 **Details**
 
 1. **Email sending.** Create an account at brevo.com. Add and authenticate the domain `compulight.co` (Brevo shows the DNS
-   records to add; keep the existing mail records), add the sender `website@compulight.co`, and create an API key.
-2. **Build settings.** In the Cloudflare Pages project, under *Settings > Build*:
-
-   | Setting | Value |
-   | --- | --- |
-   | Build command | `npm run build` |
-   | Build output directory | `dist` |
-   | Root directory | empty (the repository root) |
-
-3. **Key.** Under *Settings > Variables and secrets*, add the secret `BREVO_API_KEY` for Production (and for Preview if
-   you want to test the form on a preview). Optional: `CONTACT_TO` (where messages arrive) and `CONTACT_FROM` (sender);
-   both default to `website@compulight.co`.
-4. **Publish** by merging into `main`. A new key or setting only takes effect at the next deployment.
+   records to add; keep the existing mail records) and create an API key.
+2. **Key.** In Cloudflare: *Workers & Pages > compulight > Settings > Variables and Secrets > Add*, type **Secret**, name
+   `BREVO_API_KEY`. (Not under *Build*: the running site cannot see build variables.) Optional: `CONTACT_TO` (where
+   messages arrive) and `CONTACT_FROM` (sender); both default to `website@compulight.co`.
+3. **Deploy command.** Under *Settings > Build* it must be `npx wrangler deploy`. `wrangler.jsonc` does the rest,
+   including the build.
+4. **Publish** by merging into `main`.
 5. **Test** by sending yourself a message from the live page.
 
 Never put the API key in a file in this repository.
@@ -68,7 +62,7 @@ git commit -m "Describe the change"
 git push
 ```
 
-A push to `main` goes live. A push to any other branch only creates a preview address in Cloudflare.
+A push to `main` goes live. Pushes to other branches do not change the live site.
 
 ## Legal pages: what German law asks for
 

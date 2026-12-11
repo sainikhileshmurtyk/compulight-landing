@@ -1,8 +1,8 @@
 /*
- * Receives the contact form and emails it to us. Runs on Cloudflare Pages Functions at /api/contact.
+ * Receives the contact form and emails it to us. Runs in the Cloudflare Worker (see worker.js) at /api/contact.
  * Nothing is stored here. The destination address and API key never reach the visitor's browser.
  *
- * Settings (Cloudflare Pages > Settings > Variables and secrets):
+ * Settings (Cloudflare > the Worker > Settings > Variables and Secrets):
  *   BREVO_API_KEY  required, secret. API key from the email service (brevo.com).
  *   CONTACT_TO     optional. Where enquiries arrive.
  *   CONTACT_FROM   optional. Sender address; must be verified in Brevo.

@@ -1,0 +1,13 @@
+// How Cloudflare runs the site: a Worker called "compulight" that serves the built pages
+// and handles the contact form.
+{
+  "name": "compulight",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  // Runs before every deploy, so it works whatever the dashboard's build command says.
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  // Do not delete variables that were added in the Cloudflare dashboard.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

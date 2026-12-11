@@ -87,5 +87,5 @@ console.log(`Built dist/  (home page ${kb('index.html')} before compression)`);
 if (placeholders.size) {
   console.warn(`\nNot ready to publish. Fill in these blanks in public/legal/:\n  ${[...placeholders].join('\n  ')}`);
   // On Cloudflare, refuse to put an incomplete legal notice on the live site. Previews still build.
-  if (process.env.CF_PAGES_BRANCH === 'main') process.exit(1);
+  if ((process.env.WORKERS_CI_BRANCH || process.env.CF_PAGES_BRANCH) === 'main') process.exit(1);
 }
