@@ -1,0 +1,22 @@
+/* Shared by the legal pages. Same colours and type as the main page. */
+@font-face{font-family:"Space Grotesk";src:url("../assets/fonts/space-grotesk.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url("../assets/fonts/inter.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0B141C;color:#F3F8F8;font:400 16px/1.65 Inter,Arial,sans-serif}
+header,main,footer{width:min(100% - 40px,720px);margin-inline:auto}
+header{padding:24px 0}
+header img{display:block}
+h1,h2{font-family:"Space Grotesk",sans-serif;font-weight:500;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+h1{margin:32px 0 8px;font-size:clamp(30px,7vw,42px)}
+h2{margin:32px 0 8px;font-size:21px}
+p,address{margin:0 0 12px;font-style:normal}
+a{color:#4CE9D5;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #4CE9D5;outline-offset:3px}
+.muted{color:#ACBEC6}
+.box{padding:12px 16px;border-left:4px solid #4CE9D5;background:#152630}
+#de{margin-top:56px;border-top:1px solid #2c414b}
+h2[id],section[id]{scroll-margin-top:16px}
+footer{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:56px;padding:20px 0 32px;border-top:1px solid #2c414b;font-size:14px}
+footer a{color:#ACBEC6}
+footer a[aria-current]{color:#F3F8F8}

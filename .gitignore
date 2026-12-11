@@ -1,8 +1,4 @@
-.DS_Store
+dist/
 node_modules/
 .wrangler/
-qa/
-compulight-pages.zip
-compulight-github.zip
-logo/
-style-guide.pdf
+.dev.vars

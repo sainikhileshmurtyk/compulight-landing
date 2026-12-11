@@ -3,109 +3,185 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F7F8F6">
-  <meta name="description" content="Compulight is developing AI compute that combines 3D photonic interconnects with analog electronic processing for energy-efficient, real-time inference at high throughput.">
+  <meta name="theme-color" content="#0B141C">
+  <meta name="description" content="A hybrid optical-electronic compute platform for energy-efficient, scalable, high-throughput AI inference in data centers and physical AI.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Compulight | Computing, in a new light.">
-  <meta property="og:description" content="3D photonic interconnects and analog electronic processing. A new approach to faster, lower-cost AI inference.">
+  <meta property="og:description" content="Hybrid photonic and electronic accelerator for AI inference">
   <title>Compulight | Computing, in a new light.</title>
   <link rel="icon" href="assets/compulight-symbol.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/space-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
   <script src="contact.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="page">
-    <header class="site-header">
-      <a class="brand" href="./" aria-label="Compulight home">
-        <img src="assets/compulight-symbol.svg" width="46" height="40" alt="">
-        <span>compulight</span>
-      </a>
-      <button class="contact-link" type="button" data-contact hidden>Contact us <span aria-hidden="true">↗</span></button>
-    </header>
 
-    <main id="main">
-      <section class="hero" aria-labelledby="headline">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="light-dot" aria-hidden="true"></span> Photonic computing</p>
-          <h1 id="headline">Computing,<br>in a <span>new light.</span></h1>
-          <p class="intro">We’re developing a radically new approach to AI compute, combining 3D photonic interconnects with analog electronic processing for energy-efficient, real-time inference at high throughput.</p>
-          <button class="button button-primary" type="button" data-contact hidden>Want to know more? <span aria-hidden="true">↗</span></button>
-          <noscript><p class="no-script">Enable JavaScript to view our email contact options.</p></noscript>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="assets/compulight-wordmark-offwhite.svg" width="170" height="49" alt="Compulight"></a>
+      <button class="button button-quiet" type="button" data-contact hidden>Contact us</button>
+    </div>
+  </header>
+
+  <nav class="pager" aria-label="Sections">
+    <a href="#top" aria-label="Introduction" aria-current="true"></a>
+    <a href="#problem" aria-label="The problem"></a>
+    <a href="#performance" aria-label="Throughput and energy-efficiency"></a>
+    <a href="#contact" aria-label="Contact"></a>
+  </nav>
+
+  <main id="main">
+
+    <section class="panel cover hero" id="top" aria-labelledby="headline">
+      <img class="cover-art" src="assets/art/flow-1400.avif" srcset="assets/art/flow-800.avif 800w, assets/art/flow-1000.avif 1000w, assets/art/flow-1400.avif 1400w" sizes="(max-width: 860px) 100vw, 68vw" width="1400" height="1120" alt="" fetchpriority="high">
+      <div class="wrap frame">
+        <div class="cover-copy">
+          <h1 id="headline">Hybrid <span class="optic">photonic</span> and <span class="electron">electronic</span> accelerator for AI&nbsp;inference</h1>
+          <button class="button button-primary" type="button" data-contact hidden>Want to know more?</button>
+          <noscript><p class="lead">To contact us without JavaScript, see the email address in our <a href="legal/impressum.html">legal notice</a>.</p></noscript>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#problem" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+    </section>
+
+    <section class="panel" id="problem" aria-labelledby="problem-heading">
+      <div class="wrap frame">
+        <div class="intro reveal">
+          <h2 id="problem-heading">Power and chips can’t keep pace with AI</h2>
+          <p class="lead">AI growth needs more useful compute per watt and per dollar of manufacturing.</p>
         </div>
 
-        <figure class="hero-art">
-          <svg class="light-architecture" viewBox="0 0 600 560" role="img" aria-labelledby="art-title art-description">
-            <title id="art-title">Light meets computation</title>
-            <desc id="art-description">An abstract stack of photonic planes. Amber signals enter from below, cross a teal network and emerge as light. A conceptual illustration, not a product diagram.</desc>
-            <defs>
-              <pattern id="background-grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#DFE7E7"/></pattern>
-              <pattern id="plane-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#397D88" stroke-width=".7" opacity=".22"/></pattern>
-              <linearGradient id="plane-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EDF3F2"/><stop offset="1" stop-color="#B8D6D4"/></linearGradient>
-              <radialGradient id="soft-light"><stop stop-color="#B8D6D4" stop-opacity=".4"/><stop offset="1" stop-color="#F7F8F6" stop-opacity="0"/></radialGradient>
-              <g id="network" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M0 72H252M0 144H252M0 216H252M72 0V252M144 0V252M216 0V252" stroke="#397D88" stroke-width="1.6" opacity=".48"/>
-                <path d="M0 144H144V72H252M72 252V216H216V0" stroke="#2F6F79" stroke-width="3"/>
-                <g fill="#F7F8F6" stroke="#397D88" stroke-width="1.8"><circle cx="72" cy="72" r="4"/><circle cx="72" cy="144" r="4"/><circle cx="72" cy="216" r="4"/><circle cx="144" cy="72" r="4"/><circle cx="144" cy="144" r="4"/><circle cx="144" cy="216" r="4"/><circle cx="216" cy="72" r="4"/><circle cx="216" cy="144" r="4"/><circle cx="216" cy="216" r="4"/></g>
-              </g>
-            </defs>
-            <rect width="600" height="560" fill="url(#background-grid)"/>
-            <ellipse cx="310" cy="305" rx="285" ry="250" fill="url(#soft-light)"/>
-            <g fill="none" stroke="#DFE7E7" stroke-dasharray="3 7">
-              <path d="M82 206V368M300 80V242M518 206V368M300 332V494"/>
-            </g>
-            <g transform="matrix(.866 .5 -.866 .5 300 242)">
-              <rect width="252" height="252" rx="5" fill="#F2E0D0" stroke="#D58A48" stroke-width="1.2"/>
-              <g fill="none" stroke="#D58A48" stroke-width="2" opacity=".75"><path d="M0 72H72V0M0 144H144V0M0 216H216V0M72 252V216H252M144 252V144H252M216 252V72H252"/></g>
-              <rect x="90" y="90" width="72" height="72" rx="3" fill="#D58A48"/>
-              <rect x="102" y="102" width="48" height="48" rx="2" fill="#F2E0D0"/>
-              <g fill="#D58A48"><circle cx="72" cy="72" r="4"/><circle cx="144" cy="36" r="4"/><circle cx="216" cy="72" r="4"/><circle cx="72" cy="216" r="4"/><circle cx="216" cy="216" r="4"/></g>
-            </g>
-            <g fill="none" stroke="#D58A48" stroke-width="1.5" opacity=".55"><path d="M175 314V242M238 350V278M363 350V278M425 314V242"/></g>
-            <g transform="matrix(.866 .5 -.866 .5 300 170)">
-              <rect width="252" height="252" rx="5" fill="url(#plane-fill)" stroke="#397D88" stroke-width="1.2"/>
-              <rect width="252" height="252" fill="url(#plane-grid)"/><use href="#network"/>
-            </g>
-            <g fill="none" stroke="#397D88" stroke-width="1.1" opacity=".4"><path d="M175 242V152M238 278V188M363 278V188M425 242V152"/></g>
-            <g transform="matrix(.866 .5 -.866 .5 300 80)">
-              <rect width="252" height="252" rx="5" fill="url(#plane-fill)" stroke="#397D88" stroke-width="1.2"/>
-              <rect width="252" height="252" fill="url(#plane-grid)"/><use href="#network"/>
-              <g fill="#D58A48" stroke="#F7F8F6" stroke-width="2"><circle cx="144" cy="144" r="6"/><circle cx="216" cy="72" r="6"/></g>
-              <path class="light-trace trace-one" d="M0 144H144V72H252" fill="none" stroke="#D58A48" stroke-width="3.5" stroke-linecap="round"/>
-              <path class="light-trace trace-two" d="M72 252V216H216V0" fill="none" stroke="#D58A48" stroke-width="3.5" stroke-linecap="round"/>
-            </g>
-            <g fill="none" stroke="#397D88" stroke-width="1.5"><path d="M456 242L550 296"/><path d="M487 224L562 267"/><path d="M425 260L526 318"/></g>
-            <g fill="#397D88"><circle cx="550" cy="296" r="3"/><circle cx="562" cy="267" r="3"/><circle cx="526" cy="318" r="3"/></g>
-            <g fill="#D58A48"><circle cx="175" cy="314" r="3"/><circle cx="238" cy="350" r="3"/><circle cx="363" cy="350" r="3"/><circle cx="425" cy="314" r="3"/></g>
-          </svg>
-          <figcaption><span class="caption-line" aria-hidden="true"></span> 3D photonics + analog electronics</figcaption>
-        </figure>
-      </section>
+        <div class="pair">
+          <article class="card reveal d1">
+            <h3>AI is outrunning the grid</h3>
+            <div class="card-body">
+              <div class="demand">
+                <p class="figure optic">2×</p>
+                <div>
+                  <h4>Projected data-centre power use by 2030</h4>
+                  <p class="year"><span class="bar bar-past"></span>2025</p>
+                  <p class="year"><span class="bar bar-future"></span>2030</p>
+                </div>
+              </div>
+              <div>
+                <h4>But the grid can’t be built as fast</h4>
+                <dl class="timeline">
+                  <div><dt>Build a data centre</dt><dd><span class="bar span-centre"></span><span class="optic">2–3 years</span></dd></div>
+                  <div><dt>Build a power line</dt><dd><span class="bar span-line"></span><span class="electron">4–8 years</span></dd></div>
+                  <div><dt>Queue, Europe hubs</dt><dd><span class="bar span-queue"></span><span class="electron">7–10 years</span></dd></div>
+                </dl>
+              </div>
+            </div>
+            <div class="card-foot">
+              <p class="big electron">1 in 5</p>
+              <svg class="sites" viewBox="-2 -2 272 76" aria-hidden="true">
+                <defs><g id="building"><rect width="44" height="72" rx="5"/><path d="M10 18H34M10 30H34M10 42H34M10 54H34"/></g></defs>
+                <use class="site" href="#building"/><use class="site" href="#building" x="56"/><use class="site" href="#building" x="112"/><use class="site" href="#building" x="168"/><use class="site stalled" href="#building" x="224"/>
+              </svg>
+              <p>planned projects risk grid delays</p>
+            </div>
+          </article>
 
-      <section class="vision" aria-labelledby="vision-heading">
-        <div class="vision-heading"><p class="eyebrow">The direction</p><h2 id="vision-heading">Faster, cheaper<br> AI inference.</h2></div>
-        <div class="vision-detail"><span class="index">01 / The approach</span><h3>Photons and electrons.</h3><p>Combining the parallelism of light with analog electronic processing, with each doing what it does best.</p></div>
-        <div class="vision-detail"><span class="index">02 / The goal</span><h3>Less data movement.</h3><p>We aim to reduce the energy and cost of moving data, so AI systems can respond faster and handle more work.</p></div>
-      </section>
-    </main>
-
-    <footer class="site-footer"><span>© <span id="year">2026</span> Compulight</span><span>Photonic AI compute</span></footer>
-  </div>
-
-  <dialog id="contact-dialog" aria-labelledby="contact-title" aria-describedby="contact-description">
-    <div class="dialog-content">
-      <button class="close-dialog" type="button" aria-label="Close contact options">×</button>
-      <p class="eyebrow">Contact Compulight</p>
-      <h2 id="contact-title">Let’s talk.</h2>
-      <p id="contact-description">Interested in what we’re building? We’d love to hear from you.</p>
-      <label class="email-label" for="email-address">Email address</label>
-      <input id="email-address" class="email-address" type="text" readonly spellcheck="false" autocomplete="off">
-      <div class="contact-actions">
-        <button class="button button-primary" id="copy-email" type="button">Copy email address</button>
-        <a class="button button-secondary" id="open-email">Open email app <span aria-hidden="true">↗</span></a>
+          <article class="card reveal d2">
+            <h3>Leading-edge chip supply remains tight</h3>
+            <div class="card-body">
+              <h4 class="answer">Manufacturing on mature processes</h4>
+              <ul class="parts">
+                <li class="tone-optic">
+                  <svg class="picto" viewBox="0 0 200 130" aria-hidden="true"><rect class="outline" x="40" y="14" width="120" height="102" rx="6"/><path class="die" d="M62 14h12v102H62zM94 14h12v102H94zM126 14h12v102h-12z"/><path class="rays flowing" d="M8 40h32M8 65h32M8 90h32M160 40h32M160 65h32M160 90h32"/></svg>
+                  <span>Photonics</span>
+                </li>
+                <li class="tone-electron">
+                  <svg class="picto" viewBox="0 0 200 130" aria-hidden="true"><rect class="outline" x="52" y="17" width="96" height="96" rx="6"/><rect class="die breathing" x="76" y="41" width="48" height="48"/><path d="M28 41h24M28 65h24M28 89h24M148 41h24M148 65h24M148 89h24"/></svg>
+                  <span>Electronics</span>
+                </li>
+                <li class="tone-plain">
+                  <svg class="picto" viewBox="0 0 200 130" aria-hidden="true"><rect class="die drop-far" x="64" y="18" width="72" height="24" rx="3"/><rect class="die drop-near" x="44" y="56" width="112" height="24" rx="3"/><rect class="outline" x="20" y="94" width="160" height="24" rx="3"/><path d="M80 42v14M100 42v14M120 42v14M64 80v14M100 80v14M136 80v14"/></svg>
+                  <span>Integration</span>
+                </li>
+                <li class="tone-optic">
+                  <svg class="picto" viewBox="0 0 200 130" aria-hidden="true"><path class="rays flowing" d="M55 48 45 12M85 48V8M115 48V8M145 48l10-36"/><path class="die" d="M44 54h22v22H44zM74 54h22v22H74zM104 54h22v22h-22zM134 54h22v22h-22z"/><rect class="outline" x="24" y="76" width="152" height="36" rx="4"/></svg>
+                  <span>Light sources</span>
+                </li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <p class="big optic">No leading-edge fab required</p>
+            </div>
+          </article>
+        </div>
+        <p class="source reveal d2">Source: International Energy Agency, 2025 and 2026.</p>
       </div>
+    </section>
+
+    <section class="panel performance" id="performance" aria-labelledby="performance-heading">
+      <img class="backdrop" src="assets/art/matrix-1400.avif" srcset="assets/art/matrix-800.avif 800w, assets/art/matrix-1000.avif 1000w, assets/art/matrix-1400.avif 1400w" sizes="(max-width: 860px) 100vw, 70vw" width="1400" height="607" alt="" loading="lazy" decoding="async">
+      <div class="wrap frame">
+        <div class="intro reveal">
+          <h2 id="performance-heading"><span class="optic">Higher throughput</span> and greater energy-efficiency</h2>
+          <p class="lead">We aim to reduce the energy and cost of moving data, so AI systems can respond faster and handle more work.</p>
+        </div>
+
+        <div class="pair">
+          <figure class="card reveal d1">
+            <h3 class="electron">Today’s AI chips</h3>
+            <div class="stage"><canvas data-flow="electric" role="img" aria-label="Data travels back and forth between memory and processor, a few pieces at a time."></canvas></div>
+            <figcaption class="card-foot"><p class="big">Data moves back and forth</p></figcaption>
+          </figure>
+          <figure class="card ours reveal d2">
+            <h3 class="optic">Compulight</h3>
+            <div class="stage"><canvas data-flow="light" role="img" aria-label="Many streams of light pass through the chip at the same time."></canvas></div>
+            <figcaption class="card-foot"><p class="big">Far less data movement</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel cover closing" id="contact" aria-labelledby="closing-heading">
+      <img class="cover-art" src="assets/art/emblem-1000.avif" srcset="assets/art/emblem-800.avif 800w, assets/art/emblem-1000.avif 1000w, assets/art/emblem-1400.avif 1400w" sizes="(max-width: 860px) 115vw, 58vw" width="1400" height="1120" alt="" loading="lazy" decoding="async">
+      <div class="wrap frame">
+        <div class="cover-copy reveal">
+          <h2 id="closing-heading">Interested in what we’re building?</h2>
+          <p class="lead">We’d love to hear from you.</p>
+          <button class="button button-primary" type="button" data-contact hidden>Contact us</button>
+        </div>
+      </div>
+      <footer class="site-footer">
+        <div class="wrap">
+          <span>© <span id="year">2026</span> Compulight · Computing, in a new light.</span>
+          <nav aria-label="Legal">
+            <a href="legal/impressum.html">Impressum</a>
+            <a href="legal/datenschutz.html">Datenschutz</a>
+          </nav>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="contact-dialog" aria-labelledby="contact-title">
+    <button class="close-dialog" type="button" aria-label="Close contact form">×</button>
+    <form id="contact-form" class="dialog-content">
+      <h2 id="contact-title">Let’s talk.</h2>
+      <p class="dialog-lead">Tell us a little about yourself and we’ll get back to you.</p>
+      <div class="fields">
+        <label>Name <input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+        <label class="full"><span>Organisation <small>(optional)</small></span> <input name="organisation" type="text" autocomplete="organization" maxlength="120"></label>
+        <label class="full">Message <textarea name="message" rows="4" maxlength="4000" required></textarea></label>
+      </div>
+      <!-- Hidden from people; automated spam tends to fill it in. -->
+      <div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <p class="fine">We use these details only to reply to you. <a href="legal/datenschutz.html" target="_blank" rel="noopener">Privacy policy</a></p>
+      <button class="button button-primary" type="submit">Send message</button>
       <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+    </form>
+    <div id="contact-done" class="dialog-content" hidden>
+      <h2 tabindex="-1">Message sent</h2>
+      <p class="dialog-lead">Thank you. We’ll get back to you soon.</p>
+      <button class="button button-primary" type="button" data-close>Close</button>
     </div>
   </dialog>
 </body>
