@@ -73,6 +73,8 @@ test('the preview server answers pages, missing files and the form', async () =>
   assert.equal(await request_status('/legal/impressum.html'), 200);
   assert.equal(await request_status('/nothing-here'), 404);
   assert.equal(await request_status('/../package.json'), 404);
+  assert.equal(await request_status('/%'), 400);
+  assert.equal(await request_status('/'), 200);
   const response = await fetch(`http://127.0.0.1:${port}/api/contact`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

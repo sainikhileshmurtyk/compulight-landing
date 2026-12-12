@@ -23,7 +23,14 @@ globalThis.fetch = async (url, options) => {
 };
 
 http.createServer(async (req, res) => {
-  const name = decodeURIComponent(req.url.split('?')[0]);
+  let name;
+  try {
+    name = decodeURIComponent(req.url.split('?')[0]);
+  } catch {
+    console.warn('Bad address requested:', req.url);
+    res.writeHead(400);
+    return res.end('Bad request');
+  }
 
   if (name === '/api/contact' && req.method === 'POST') {
     const chunks = [];
