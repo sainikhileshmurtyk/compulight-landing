@@ -63,7 +63,6 @@ h4{font-size:16px;line-height:1.3}
 .cover-art{position:absolute;top:50%;right:0;width:min(68vw,1300px);height:auto;transform:translateY(-50%);pointer-events:none;mix-blend-mode:screen;
   -webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 34%),linear-gradient(transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,transparent 2%,#000 34%),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
-.proof{text-wrap:balance;padding-left:var(--s2);border-left:4px solid var(--optic);font:500 clamp(18px,min(1.6vw,3vh),22px)/1.35 var(--display)}
 .scroll-cue{position:absolute;left:50%;bottom:16px;z-index:2;display:grid;place-items:center;width:44px;height:44px;margin-left:-22px;border:1px solid var(--divider);border-radius:50%;color:var(--text)}
 .scroll-cue:hover{border-color:var(--text)}
 .scroll-cue svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
