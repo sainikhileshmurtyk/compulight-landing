@@ -4,7 +4,7 @@
 
 :root{
   color-scheme:dark;
-  --bg:#0B141C;--surface:#152630;--card:#101d26;--text:#F3F8F8;--muted:#ACBEC6;--divider:#2c414b;
+  --bg:#0B141C;--surface:#152630;--text:#F3F8F8;--muted:#ACBEC6;--divider:#38505B;
   --optic:#4CE9D5;--optic-fill:#214549;--optic-stroke:#79C9C3;
   --electron:#FFB46B;--electron-fill:#49372D;
   --display:"Space Grotesk",sans-serif;--body:Inter,Arial,sans-serif;
@@ -38,7 +38,7 @@ h4{font-size:16px;line-height:1.3}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border:1px solid transparent;border-radius:4px;font:500 17px/1.3 var(--display);text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s}
 .button[hidden]{display:none}
 .button-primary{background:var(--optic);color:var(--bg)}
-.button-primary:hover{background:#8af2e5}
+.button-primary:hover{background:var(--optic-stroke)}
 .button-quiet{background:transparent;color:var(--text);border-color:var(--divider)}
 .button-quiet:hover{border-color:var(--text)}
 
@@ -49,8 +49,8 @@ h4{font-size:16px;line-height:1.3}
 .site-header .button{min-height:44px;padding:8px 20px;font-size:15px}
 .pager{position:fixed;right:14px;top:50%;z-index:5;display:flex;flex-direction:column;transform:translateY(-50%)}
 .pager a{display:grid;place-items:center;width:24px;height:24px}
-.pager a::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--divider);transition:height .25s,background-color .25s}
-.pager a:hover::before{background:var(--muted)}
+.pager a::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--muted);transition:height .25s,background-color .25s}
+.pager a:hover::before{background:var(--text)}
 .pager a[aria-current]::before{height:22px;background:var(--optic)}
 
 /* --- One screen per section --- */
@@ -79,7 +79,7 @@ h4{font-size:16px;line-height:1.3}
 /* --- Middle screens: heading, then two equal cards. Both screens share these measurements. --- */
 .intro{display:grid;gap:var(--s1);margin-bottom:var(--s4)}
 .pair{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
-.card{display:flex;flex-direction:column;gap:clamp(10px,2vh,var(--s3));min-height:0;padding:clamp(16px,3vh,28px) clamp(16px,2.4vw,28px);border:1px solid var(--divider);border-radius:12px;background:var(--card)}
+.card{display:flex;flex-direction:column;gap:clamp(10px,2vh,var(--s3));min-height:0;padding:clamp(16px,3vh,28px) clamp(16px,2.4vw,28px);border:1px solid var(--divider);border-radius:12px;background:var(--surface)}
 .card-body{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:var(--s2)}
 .card-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);height:clamp(52px,8.4vh,68px);flex:none;border-top:1px solid var(--divider);padding-top:clamp(8px,1.6vh,var(--s2))}
 .big{font:500 clamp(18px,min(1.8vw,3.4vh),25px)/1.2 var(--display);letter-spacing:-.015em}
@@ -147,7 +147,7 @@ h4{font-size:16px;line-height:1.3}
 
 /* --- Contact form --- */
 dialog{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid var(--divider);border-radius:12px;background:var(--surface);color:var(--text);overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:#04090dd9}
+dialog::backdrop{background:#0B141Cd9}
 html:has(dialog[open]){overflow:hidden}
 .dialog-content{padding:var(--s3) var(--s3) var(--s2)}
 .dialog-content[hidden]{display:none}
@@ -158,7 +158,7 @@ html:has(dialog[open]){overflow:hidden}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px var(--s2)}
 .fields label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
 .fields .full{grid-column:1/-1}
-.fields input,.fields textarea{width:100%;padding:10px 12px;border:1px solid #4a626d;border-radius:4px;background:var(--bg);color:var(--text);font:400 16px/1.4 var(--body)}
+.fields input,.fields textarea{width:100%;padding:10px 12px;border:1px solid #A7B9C1;border-radius:4px;background:var(--bg);color:var(--text);font:400 16px/1.4 var(--body)}
 .fields textarea{resize:vertical;min-height:96px}
 .fields input:user-invalid,.fields textarea:user-invalid{border-color:var(--electron)}
 .trap{position:absolute;left:-9999px}

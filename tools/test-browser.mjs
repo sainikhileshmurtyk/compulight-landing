@@ -169,3 +169,26 @@ test('the legal pages load and show a clickable email address', async () => {
     }, { url: `${home}legal/${name}.html`, viewport: phone });
   }
 });
+
+// WCAG 1.4.11: the parts needed to find a control must stand out from what is behind them by at least 3 to 1.
+const contrast = (first, second) => {
+  const light = colour => colour.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => value / 255)
+    .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+    .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+  const [high, low] = [light(first), light(second)].sort((a, b) => b - a);
+  return (high + 0.05) / (low + 0.05);
+};
+
+test('form fields and pager dots are clearly visible', () => visit(async page => {
+  await open_dialog(page);
+  const colours = await page.evaluate(() => ({
+    border: getComputedStyle(document.querySelector('[name="email"]')).borderTopColor,
+    field: getComputedStyle(document.querySelector('[name="email"]')).backgroundColor,
+    window: getComputedStyle(document.querySelector('#contact-dialog')).backgroundColor,
+    dot: getComputedStyle(document.querySelector('.pager a:not([aria-current])'), '::before').backgroundColor,
+    page: getComputedStyle(document.body).backgroundColor,
+  }));
+  assert.ok(contrast(colours.border, colours.field) >= 3, 'field border against the field');
+  assert.ok(contrast(colours.border, colours.window) >= 3, 'field border against the window');
+  assert.ok(contrast(colours.dot, colours.page) >= 3, 'pager dot against the page');
+}));

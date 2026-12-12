@@ -82,3 +82,15 @@ test('the preview server answers pages, missing files and the form', async () =>
   });
   assert.deepEqual(await response.json(), { ok: true });
 });
+
+// The documented brand colours. A two-digit opacity may be added to any of them.
+const palette = ['0b141c', '152630', '1d313b', 'f3f8f8', 'acbec6', '38505b', '4ce9d5', 'ffb46b', '214549', '79c9c3', '49372d', 'e5ae81', '263943', 'a7b9c1'];
+
+test('styles and drawings use only brand colours', () => {
+  for (const file of ['styles.css', 'legal/legal.css', 'main.js']) {
+    const source = fs.readFileSync(path.join(root, 'public', file), 'utf8');
+    const others = [...source.matchAll(/#([0-9a-fA-F]{6})(?:[0-9a-fA-F]{2})?\b/g)].map(match => match[1].toLowerCase()).filter(colour => !palette.includes(colour));
+    // Three-digit black only appears inside fade masks, where it means "fully visible".
+    assert.deepEqual(others, [], file);
+  }
+});

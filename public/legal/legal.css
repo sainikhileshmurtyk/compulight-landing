@@ -15,8 +15,8 @@ a{color:#4CE9D5;text-underline-offset:3px}
 a:focus-visible{outline:3px solid #4CE9D5;outline-offset:3px}
 .muted{color:#ACBEC6}
 .box{padding:12px 16px;border-left:4px solid #4CE9D5;background:#152630}
-#de{margin-top:56px;border-top:1px solid #2c414b}
+#de{margin-top:56px;border-top:1px solid #38505B}
 h2[id],section[id]{scroll-margin-top:16px}
-footer{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:56px;padding:20px 0 32px;border-top:1px solid #2c414b;font-size:14px}
+footer{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:56px;padding:20px 0 32px;border-top:1px solid #38505B;font-size:14px}
 footer a{color:#ACBEC6}
 footer a[aria-current]{color:#F3F8F8}

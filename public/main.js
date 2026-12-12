@@ -56,14 +56,14 @@
     ctx.fillRect(0, 0, w, h);
     ctx.globalAlpha = 1;
 
-    draw_box(ctx, 2, top, memory_width, core_size, 8, '#152630', 'rgba(172,190,198,.7)');
+    draw_box(ctx, 2, top, memory_width, core_size, 8, '#1D313B', 'rgba(172,190,198,.7)');
     const rows = 6, row_height = (core_size - 16) / rows;
     const reading = Math.floor(t * 1.3) % rows;
     for (let i = 0; i < rows; i++) {
       draw_box(ctx, 10, top + 8 + i * row_height + 2, memory_width - 16, row_height - 4, 2, rgba(orange, i === reading ? .85 : .2));
     }
 
-    draw_box(ctx, right, top, core_size, core_size, 10, '#152630', 'rgba(172,190,198,.7)');
+    draw_box(ctx, right, top, core_size, core_size, 10, '#1D313B', 'rgba(172,190,198,.7)');
     const cell = (core_size - 24) / 3;
     const working = Math.floor(t * 1.7) % 9;
     for (let i = 0; i < 9; i++) {
@@ -89,7 +89,7 @@
       trail.addColorStop(1, rgba(orange, 0));
       ctx.fillStyle = trail;
       ctx.fillRect(Math.max(left, Math.min(x + 4, x + 4 + tail * 46)), y - 2, Math.min(46, out ? x - left + 4 : right - x - 4), 4);
-      draw_box(ctx, x, y - 5, 10, 10, 3, '#ffd2a3');
+      draw_box(ctx, x, y - 5, 10, 10, 3, '#E5AE81');
     }
   }
 
@@ -120,7 +120,7 @@
 
     // The chip body and the faint rails only move when the pointer does, so draw them once and reuse them.
     const draw_chip_and_rails = target => {
-      draw_box(target, chip_left, chip_top, chip_right - chip_left, chip_height, 14, '#152630');
+      draw_box(target, chip_left, chip_top, chip_right - chip_left, chip_height, 14, '#1D313B');
       const rails = new Path2D();
       for (let i = 0; i < stream_count; i++) add_stretch(rails, i, 0, w);
       target.globalCompositeOperation = 'lighter';
