@@ -204,3 +204,22 @@ test('cards hold their content at awkward window sizes', async () => {
     }, { viewport, reducedMotion: 'reduce' });
   }
 });
+
+// A character missing from our cut-down fonts is silently drawn in some other typeface.
+test('every character on every page comes from our own fonts', async () => {
+  for (const name of ['', 'legal/impressum.html', 'legal/datenschutz.html']) {
+    await visit(async page => {
+      const session = await page.context().newCDPSession(page);
+      await session.send('DOM.enable');
+      await session.send('CSS.enable');
+      const { root: document_node } = await session.send('DOM.getDocument');
+      const { nodeIds } = await session.send('DOM.querySelectorAll', { nodeId: document_node.nodeId, selector: 'h1,h2,h3,h4,p,a,li,dt,dd,span,address,button,label,small' });
+      const borrowed = new Set();
+      for (const nodeId of nodeIds) {
+        const { fonts } = await session.send('CSS.getPlatformFontsForNode', { nodeId });
+        fonts.filter(font => !font.isCustomFont).forEach(font => borrowed.add(font.familyName));
+      }
+      assert.deepEqual([...borrowed], [], name || 'home page');
+    }, { url: home + name });
+  }
+});
