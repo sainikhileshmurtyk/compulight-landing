@@ -11,7 +11,7 @@ This repository is public: keep internal notes and keys out of it.
 
 | Screen | Content | Visual |
 | --- | --- | --- |
-| 1 | Headline and lab validation | `flow` render |
+| 1 | Headline and contact button | `flow` render |
 | 2 | The problem: power and chip supply, answered for chips by mature processes | Animated power graphics, four pictograms |
 | 3 | Higher throughput and greater energy-efficiency | Two live drawings over the `matrix` render |
 | 4 | Contact, with links to the legal pages | `emblem` render (the logo in 3D) |
@@ -28,7 +28,9 @@ of emailing it.
 * Needs Node.js. There is nothing to install.
 * `npm run preview` builds `dist/` and serves it with the same security policy as the live site. Restart it after edits.
 * Double-clicking `public/index.html` also shows the page, but the form cannot send that way.
-* `npm test` checks the form's server code (13 checks, no email sent).
+* `npm test` checks the form's server code, the built pages and the preview server. No email is sent.
+* `npm run test:browser` checks the pages in Chrome. See [TESTS.md](TESTS.md).
+* How the parts fit together: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Put it online
 
@@ -107,7 +109,7 @@ Measured 11 Dec 2026 on a local copy served like the live site, with Lighthouse'
 | Processor busy on the problem screen (slowed 4×) | about 50% | about 25–30% |
 
 What does it: styles and scripts are written into the page by the build; files are cached for a year; images come in three
-sizes (AVIF); fonts hold only the characters used; pictograms redraw about 12 times a second; the large animation runs at
+sizes (AVIF); fonts hold only a short list of characters (basic Latin and German letters); pictograms redraw about 12 times a second; the large animation runs at
 30 frames a second on phones and only while visible.
 
 ## Changing images, fonts or the logo
@@ -118,7 +120,8 @@ sizes (AVIF); fonts hold only the characters used; pictograms redraw about 12 ti
 **Details**
 
 * Needs ImageMagick and Python with `fonttools` and `brotli`.
-* It makes each image at 800, 1000 and 1400 pixels wide, cuts fonts down to basic Latin and shrinks the logo.
+* It makes each image at 800, 1000 and 1400 pixels wide, cuts fonts down to basic Latin plus German letters and shrinks
+  the logo.
   **If new text uses another character** (an accented letter, an arrow), add it to the `chars` list in the script.
 * To re-render artwork:
   `blender -b --factory-startup -P art/render_art.py -- --concept emblem --out <absolute path to art/renders/emblem.png> --width 1600 --height 1280`
