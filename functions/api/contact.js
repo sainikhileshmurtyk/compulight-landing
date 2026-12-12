@@ -7,17 +7,17 @@
  *   CONTACT_TO     optional. Where enquiries arrive.
  *   CONTACT_FROM   optional. Sender address; must be verified in Brevo.
  */
-const DEFAULT_ADDRESS = 'website@compulight.co';
-const LIMITS = { name: 100, email: 200, organisation: 120, message: 4000 };
-const EMAIL = /^[^\s@<>(),;:"\\]+@[^\s@<>(),;:"\\]+\.[^\s@<>(),;:"\\]+$/;
+const default_address = 'website@compulight.co';
+const field_limits = { name: 100, email: 200, organisation: 120, message: 4000 };
+const email_pattern = /^[^\s@<>(),;:"\\]+@[^\s@<>(),;:"\\]+\.[^\s@<>(),;:"\\]+$/;
 
 const answer = (status, ok) => new Response(JSON.stringify({ ok }), {
   status,
   headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
 });
-const oneLine = text => text.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
+const one_line = text => text.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
 
-export async function onRequestPost({ request, env }) {
+export async function handle_contact({ request, env }) {
   // Only accept submissions sent from this site.
   const origin = request.headers.get('Origin');
   if (origin && origin !== new URL(request.url).origin) return answer(403, false);
@@ -37,12 +37,12 @@ export async function onRequestPost({ request, env }) {
   if (data.website) return answer(200, true);
 
   const form = {};
-  for (const [field, limit] of Object.entries(LIMITS)) {
+  for (const [field, limit] of Object.entries(field_limits)) {
     form[field] = typeof data[field] === 'string' ? data[field].trim() : '';
     if (form[field].length > limit) return answer(400, false);
   }
-  const name = oneLine(form.name);
-  if (!name || !form.message || !EMAIL.test(form.email)) return answer(400, false);
+  const name = one_line(form.name);
+  if (!name || !form.message || !email_pattern.test(form.email)) return answer(400, false);
 
   if (!env.BREVO_API_KEY) {
     console.error('BREVO_API_KEY is not set');
@@ -53,7 +53,7 @@ export async function onRequestPost({ request, env }) {
   const text = [
     `Name: ${name}`,
     `Email: ${form.email}`,
-    `Organisation: ${oneLine(form.organisation) || '-'}`,
+    `Organisation: ${one_line(form.organisation) || '-'}`,
     '',
     form.message,
   ].join('\n');
@@ -63,8 +63,8 @@ export async function onRequestPost({ request, env }) {
       method: 'POST',
       headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        sender: { name: 'Compulight website', email: env.CONTACT_FROM || DEFAULT_ADDRESS },
-        to: [{ email: env.CONTACT_TO || DEFAULT_ADDRESS }],
+        sender: { name: 'Compulight website', email: env.CONTACT_FROM || default_address },
+        to: [{ email: env.CONTACT_TO || default_address }],
         replyTo: { name, email: form.email },
         subject: `Website enquiry from ${name}`,
         textContent: text,

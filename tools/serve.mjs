@@ -8,12 +8,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { onRequestPost } from '../functions/api/contact.js';
+import { handle_contact } from '../functions/api/contact.js';
 
 await import('./build.mjs');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const port = Number(process.env.PORT || 8788);
-const types = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.avif': 'image/avif', '.txt': 'text/plain; charset=utf-8' };
+const content_types = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.avif': 'image/avif', '.txt': 'text/plain; charset=utf-8' };
 const policy = fs.readFileSync(path.join(root, '_headers'), 'utf8').match(/Content-Security-Policy: (.*)/)[1].trim();
 
 // Stand in for the email service.
@@ -36,7 +36,7 @@ http.createServer(async (req, res) => {
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     const request = new Request(`http://${req.headers.host}${name}`, { method: 'POST', headers: req.headers, body: Buffer.concat(chunks) });
-    const response = await onRequestPost({ request, env: { BREVO_API_KEY: 'preview' } });
+    const response = await handle_contact({ request, env: { BREVO_API_KEY: 'preview' } });
     res.writeHead(response.status, Object.fromEntries(response.headers));
     return res.end(await response.text());
   }
@@ -48,7 +48,7 @@ http.createServer(async (req, res) => {
   }
   const ext = path.extname(file);
   let body = fs.readFileSync(file);
-  const headers = { 'Content-Type': types[ext] || 'application/octet-stream', 'Content-Security-Policy': policy };
+  const headers = { 'Content-Type': content_types[ext] || 'application/octet-stream', 'Content-Security-Policy': policy };
   if (name.startsWith('/assets/')) headers['Cache-Control'] = 'public, max-age=31536000, immutable';
   if (['.html', '.svg', '.txt'].includes(ext)) {
     body = zlib.brotliCompressSync(body);

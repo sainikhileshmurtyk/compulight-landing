@@ -1,7 +1,7 @@
 /* Checks the contact function without sending any email:  npm test */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { onRequestPost } from '../functions/api/contact.js';
+import { handle_contact } from '../functions/api/contact.js';
 
 const good = { name: 'Ada', email: 'ada@example.org', organisation: '', message: 'Hello there' };
 
@@ -17,7 +17,7 @@ async function submit(body, { headers = {}, env = { BREVO_API_KEY: 'k' }, servic
     headers: { 'Content-Type': 'application/json', Origin: 'https://site.example', ...headers },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
-  const response = await onRequestPost({ request, env });
+  const response = await handle_contact({ request, env });
   return { status: response.status, sent };
 }
 
