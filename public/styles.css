@@ -170,7 +170,7 @@ html:has(dialog[open]){overflow:hidden}
 #contact-done .button{margin-bottom:var(--s2)}
 
 /* Phones, narrow tablets and short windows: content takes the height it needs and snapping loosens. */
-@media(max-width:860px),(max-height:600px){
+@media(max-width:860px),(max-height:620px){
   html{scroll-snap-type:y proximity}
   .panel{scroll-snap-stop:normal}
   .panel:not(.cover) .frame{height:auto}

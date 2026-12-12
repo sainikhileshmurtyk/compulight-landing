@@ -192,3 +192,15 @@ test('form fields and pager dots are clearly visible', () => visit(async page =>
   assert.ok(contrast(colours.border, colours.window) >= 3, 'field border against the window');
   assert.ok(contrast(colours.dot, colours.page) >= 3, 'pager dot against the page');
 }));
+
+test('cards hold their content at awkward window sizes', async () => {
+  for (const viewport of [{ width: 861, height: 601 }, { width: 1024, height: 621 }, { width: 861, height: 621 }, desktop]) {
+    await visit(async page => {
+      const spilling = await page.evaluate(() => [...document.querySelectorAll('.card')].filter(card => {
+        const edge = card.getBoundingClientRect().bottom;
+        return [...card.querySelectorAll('*')].some(part => part.getBoundingClientRect().bottom > edge + 1);
+      }).map(card => card.querySelector('h3').textContent));
+      assert.deepEqual(spilling, [], JSON.stringify(viewport));
+    }, { viewport, reducedMotion: 'reduce' });
+  }
+});
